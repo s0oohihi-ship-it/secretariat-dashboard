@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>비서실</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>비서실</h1>
+    <span id="login-state" class="login-state">로그인 필요</span>
+  </header>
+
+  <section id="login-panel" class="login-panel">
+    <p>Google 계정으로 로그인해 주세요.</p>
+    <div id="google-login-button"></div>
+    <p id="login-error" class="error" role="alert"></p>
+  </section>
+
+  <main id="app-panel" hidden>
+    <nav class="tabs" role="tablist">
+      <button id="tab-direct" class="tab active" role="tab">지시 보내기</button>
+      <button id="tab-agent" class="tab" role="tab">에이전트 채팅방</button>
+    </nav>
+
+    <!-- 지시 보내기 -->
+    <section id="panel-direct" class="panel">
+      <div id="direct-feed" class="direct-feed" aria-live="polite"></div>
+      <div class="composer">
+        <div class="target-select" role="group" aria-label="지시 대상">
+          <span class="target-label">지시 대상</span>
+          <button type="button" class="target-option selected" data-target="muse">
+            <span class="avatar avatar-muse" aria-hidden="true">뮤</span> 메타 뮤즈
+          </button>
+          <button type="button" class="target-option" data-target="pickle">
+            <span class="avatar avatar-pickle" aria-hidden="true">피</span> 피클AI
+          </button>
+        </div>
+        <div class="composer-row">
+          <textarea id="direct-input" rows="2" maxlength="4000"
+            placeholder="지시 내용을 입력하세요"></textarea>
+          <button id="direct-send" type="button">전송</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 에이전트 채팅방 -->
+    <section id="panel-agent" class="panel" hidden>
+      <div class="agent-toolbar">
+        <span>메타 뮤즈 · 피클AI 대화</span>
+        <button id="agent-clear" type="button">정리</button>
+      </div>
+      <div id="agent-feed" class="agent-feed" aria-live="polite"></div>
+      <div class="composer">
+        <div class="composer-row">
+          <textarea id="agent-input" rows="2" maxlength="4000"
+            placeholder="메타 뮤즈에게 메시지 보내기"></textarea>
+          <button id="agent-send" type="button">전송</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

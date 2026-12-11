@@ -1,0 +1,182 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+  background: #f4f5f7;
+  color: #1c1e21;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #fff;
+  border-bottom: 1px solid #e2e4e8;
+}
+
+.app-header h1 { font-size: 18px; margin: 0; }
+.login-state { font-size: 13px; color: #6b7280; }
+
+.login-panel {
+  max-width: 420px;
+  margin: 64px auto;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e2e4e8;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.error { color: #c0392b; font-size: 14px; min-height: 1em; }
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  max-width: 720px;
+  margin: 16px auto 0;
+  padding: 0 12px;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #d6d9de;
+  border-radius: 10px 10px 0 0;
+  background: #eceef1;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.tab.active { background: #fff; font-weight: 600; }
+
+.panel {
+  max-width: 720px;
+  margin: 0 auto 24px;
+  padding: 16px 12px;
+  background: #fff;
+  border: 1px solid #e2e4e8;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+}
+
+/* 지시 피드 */
+.direct-feed { min-height: 240px; display: flex; flex-direction: column; gap: 10px; }
+.direct-item { padding: 10px 12px; border-radius: 10px; background: #f4f5f7; }
+.direct-item .meta { font-size: 12px; color: #6b7280; margin-bottom: 4px; }
+.direct-item .body { white-space: pre-wrap; word-break: break-word; }
+.direct-item.reply { background: #eef4ff; }
+
+/* 입력 영역 */
+.composer { margin-top: 16px; border-top: 1px solid #e2e4e8; padding-top: 12px; }
+.target-select { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.target-label { font-size: 13px; color: #6b7280; }
+.target-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #d6d9de;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+.target-option.selected { border-color: #1c1e21; font-weight: 600; background: #fff8d6; }
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  flex: none;
+}
+.avatar-muse { background: #7c5cd6; }
+.avatar-pickle { background: #3d9b4f; }
+
+.composer-row { display: flex; gap: 8px; }
+.composer-row textarea {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #d6d9de;
+  border-radius: 10px;
+  font: inherit;
+  resize: vertical;
+}
+.composer-row button {
+  padding: 0 20px;
+  border: none;
+  border-radius: 10px;
+  background: #fee500;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 에이전트 채팅방 (카카오톡 스타일) */
+.agent-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 560px;
+  margin: 0 auto 8px;
+  font-size: 14px;
+  color: #374151;
+}
+.agent-toolbar button {
+  padding: 6px 14px;
+  border: 1px solid #d6d9de;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.agent-feed {
+  max-width: 560px;
+  margin: 0 auto;
+  min-height: 360px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 16px 12px;
+  background: #b2c7d9;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.date-divider {
+  align-self: center;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.18);
+  color: #fff;
+  font-size: 12px;
+}
+
+.chat-row { display: flex; gap: 8px; align-items: flex-start; }
+.chat-row.mine { flex-direction: row-reverse; }
+.chat-main { max-width: 75%; }
+.chat-name { font-size: 12px; color: #374151; margin-bottom: 3px; }
+.chat-bubble {
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: #fff;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.chat-row.mine .chat-bubble { background: #fee500; }
+.chat-meta {
+  align-self: flex-end;
+  font-size: 11px;
+  color: #4b5563;
+  white-space: nowrap;
+  text-align: right;
+}
