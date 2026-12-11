@@ -3,5 +3,5 @@ window.SECRETARIAT_CONFIG = {
   // Render 릴레이 주소 (예: "https://secretariat-relay.onrender.com")
   RELAY_URL: "",
   // Google Cloud OAuth 웹 클라이언트 ID
-  GOOGLE_CLIENT_ID: "",
+  GOOGLE_CLIENT_ID: "350392848461-vvn1ikfkucg2900dd43cqqr7imn8l1km.apps.googleusercontent.com",
 };
