@@ -386,6 +386,14 @@ document.querySelectorAll(".agent-target-option").forEach((button) => {
 $("direct-send").addEventListener("click", onDirectSend);
 $("agent-send").addEventListener("click", onAgentSend);
 $("agent-clear").addEventListener("click", onAgentClear);
+document.querySelectorAll("[data-folder]").forEach((el) => {
+  el.addEventListener("click", () => {
+    switchTab(true);
+    const input = $("agent-input");
+    input.value = "[" + el.dataset.folder + "] ";
+    input.focus();
+  });
+});
 document.querySelectorAll("[data-room]").forEach((el) => {
   el.addEventListener("click", () => selectRoom(el.dataset.room));
 });

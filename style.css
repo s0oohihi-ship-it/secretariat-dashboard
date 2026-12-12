@@ -220,3 +220,8 @@ body.theme-pink .agent-feed { background:#f9e3ec; }
 .chat-row.mine .chat-bubble { background:#ffe9a8; }
 body.theme-green { --bg:#eef6ec; --card:#fbfff9; --accent:#4e9a51; --accent-soft:#d8ecd2; --ink:#2e4a2f; }
 body.theme-green .agent-feed { background:#dcefd8; }
+.folder-group { font-size:13px; font-weight:700; color:var(--accent); margin:14px 0 8px; }
+.folder-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; }
+.folder { text-align:left; padding:14px; border:1px solid var(--accent-soft); border-radius:14px; background:#fff; cursor:pointer; font-size:15px; font-weight:600; color:var(--ink); }
+.folder small { display:block; margin-top:5px; font-size:12px; font-weight:400; color:#9a7b5f; }
+.folder:hover { border-color:var(--accent); background:var(--accent-soft); }
