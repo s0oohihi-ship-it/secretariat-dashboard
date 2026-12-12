@@ -14,6 +14,8 @@ const CLEARED_KEY = "secretariat.agentClearedThrough";
 const TARGETS = {
   muse: { name: "메타 뮤즈", avatarClass: "avatar-muse", initial: "뮤" },
   pickle: { name: "피클AI", avatarClass: "avatar-pickle", initial: "피" },
+  pickle1: { name: "피클AI 1", avatarClass: "avatar-pickle", initial: "피" },
+  pickle2: { name: "피클AI 2", avatarClass: "avatar-pickle", initial: "피" },
 };
 
 let selectedTarget = "muse";
