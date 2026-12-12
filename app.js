@@ -457,3 +457,21 @@ if (sessionToken()) {
 } else {
   initLogin();
 }
+
+document.querySelectorAll("[data-chip]").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll("[data-chip]").forEach((c) =>
+      c.classList.toggle("selected", c === chip));
+    document.querySelectorAll("[data-group]").forEach((el) => {
+      el.style.display =
+        chip.dataset.chip === "all" || el.dataset.group === chip.dataset.chip
+          ? "" : "none";
+    });
+  });
+});
+$("folder-search").addEventListener("input", (event) => {
+  const query = event.target.value.trim();
+  document.querySelectorAll("[data-folder]").forEach((el) => {
+    el.style.display = !query || el.textContent.includes(query) ? "" : "none";
+  });
+});
