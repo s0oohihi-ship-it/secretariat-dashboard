@@ -389,16 +389,15 @@ $("agent-clear").addEventListener("click", onAgentClear);
 document.querySelectorAll("[data-room]").forEach((el) => {
   el.addEventListener("click", () => selectRoom(el.dataset.room));
 });
-$("theme-wood").addEventListener("click", () => {
-  document.body.classList.remove("theme-pink");
-  $("theme-wood").classList.add("selected");
-  $("theme-pink").classList.remove("selected");
-});
-$("theme-pink").addEventListener("click", () => {
-  document.body.classList.add("theme-pink");
-  $("theme-pink").classList.add("selected");
-  $("theme-wood").classList.remove("selected");
-});
+for (const theme of ["wood", "pink", "green"]) {
+  $("theme-" + theme).addEventListener("click", () => {
+    document.body.classList.remove("theme-pink", "theme-green");
+    if (theme !== "wood") document.body.classList.add("theme-" + theme);
+    for (const other of ["wood", "pink", "green"]) {
+      $("theme-" + other).classList.toggle("selected", other === theme);
+    }
+  });
+}
 $("tab-direct").addEventListener("click", () => switchTab(false));
 $("tab-agent").addEventListener("click", () => switchTab(true));
 

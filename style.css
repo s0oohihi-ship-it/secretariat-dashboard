@@ -218,3 +218,5 @@ body { background: var(--bg); color: var(--ink); }
 .agent-feed { background:#f7e8d8; }
 body.theme-pink .agent-feed { background:#f9e3ec; }
 .chat-row.mine .chat-bubble { background:#ffe9a8; }
+body.theme-green { --bg:#eef6ec; --card:#fbfff9; --accent:#4e9a51; --accent-soft:#d8ecd2; --ink:#2e4a2f; }
+body.theme-green .agent-feed { background:#dcefd8; }
