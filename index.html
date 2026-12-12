@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>비서실</title>
-  <link rel="stylesheet" href="style.css?v=boards1">
-  <script src="config.js?v=boards1"></script>
+  <link rel="stylesheet" href="style.css?v=boardview1">
+  <script src="config.js?v=boardview1"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
@@ -66,12 +66,17 @@
           <button type="button" class="folder" data-folder="공주 · 순천 여행 보드">🧳 공주 · 순천 여행 보드<small>완료 4건</small></button>
           <button type="button" class="folder" data-folder="카드 · 고향사랑 · 환급">💳 카드 · 고향사랑 · 환급<small>할 일 5건</small></button>
         </div>
-        <div id="board-detail" class="board-detail" hidden>
-          <div class="board-head"><strong id="board-title"></strong>
-            <button type="button" id="board-close">닫기</button></div>
-          <ul id="board-items" class="board-items"></ul>
-          <button type="button" id="board-ask" class="primary">이 폴더로 지시 보내기</button>
+      </div>
+    </section>
+    <section id="board-view" class="office" hidden>
+      <div class="office-card">
+        <div class="board-head">
+          <button type="button" id="board-back">← 돌아가기</button>
+          <strong id="board-title"></strong>
+          <span id="board-progress"></span>
         </div>
+        <ul id="board-items" class="board-items"></ul>
+        <button type="button" id="board-ask" class="primary">이 폴더로 지시 보내기</button>
       </div>
     </section>
     <nav class="tabs" role="tablist">
@@ -135,8 +140,8 @@
     </section>
   </main>
 
-  <script src="office-data.js?v=boards1"></script>
-  <script src="boards-data.js?v=boards1"></script>
-    <script src="app.js?v=boards1"></script>
+  <script src="office-data.js?v=boardview1"></script>
+  <script src="boards-data.js?v=boardview1"></script>
+    <script src="app.js?v=boardview1"></script>
 </body>
 </html>

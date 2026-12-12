@@ -400,12 +400,21 @@ document.querySelectorAll("[data-folder]").forEach((el) => {
       '<li class="' + (item.done ? "done" : "") + '">' +
       (item.done ? "✅ " : "⬜ ") + escapeHtml(item.text) + "</li>"
     ).join("") || "<li>아직 내용이 없습니다.</li>";
-    $("board-detail").hidden = false;
-    $("board-detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    const done = board.items.filter((i) => i.done).length;
+    $("board-progress").textContent = done + " / " + board.items.length + " 완료";
+    document.querySelectorAll(".office, .tabs, .panel").forEach((el) => { el.hidden = true; });
+    $("board-view").hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
-$("board-close").addEventListener("click", () => { $("board-detail").hidden = true; });
+$("board-back").addEventListener("click", () => {
+  $("board-view").hidden = true;
+  document.querySelectorAll(".office:not(#board-view), .tabs").forEach((el) => { el.hidden = false; });
+  switchTab(true);
+});
 $("board-ask").addEventListener("click", () => {
+  $("board-view").hidden = true;
+  document.querySelectorAll(".office:not(#board-view), .tabs").forEach((el) => { el.hidden = false; });
   switchTab(true);
   const input = $("agent-input");
   input.value = "[" + currentBoard + "] ";
