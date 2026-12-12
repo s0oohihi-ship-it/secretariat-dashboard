@@ -180,3 +180,41 @@ body {
   white-space: nowrap;
   text-align: right;
 }
+
+/* 오피스 맵 테마 */
+:root { --bg:#faf3e7; --card:#fffdf8; --accent:#b7793c; --accent-soft:#f3e2c7; --ink:#4a3421; }
+body.theme-pink { --bg:#fdf0f3; --card:#fffafd; --accent:#d96a8b; --accent-soft:#f9dce6; --ink:#5a2e3d; }
+body { background: var(--bg); color: var(--ink); }
+.app-header { background: var(--card); border-bottom-color: var(--accent-soft); max-width:720px; margin:0 auto; }
+.theme-toggle { display:flex; gap:6px; }
+.theme-toggle button { border:1px solid var(--accent-soft); background:#fff; border-radius:999px; padding:5px 12px; cursor:pointer; font-size:13px; }
+.theme-toggle button.selected { background:var(--accent-soft); font-weight:700; }
+.office { max-width:720px; margin:14px auto 0; padding:0 12px; }
+.office-card { background:var(--card); border:1px solid var(--accent-soft); border-radius:18px; padding:14px; }
+.office-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px; }
+.office-head h2 { font-size:16px; margin:0; }
+.office-head span { font-size:12px; color:#9a7b5f; }
+.office-map { position:relative; border-radius:14px; overflow:hidden; }
+.office-map img { display:block; width:100%; height:auto; }
+.pin { position:absolute; transform:translate(-50%,-100%); border:none; cursor:pointer; background:rgba(255,255,255,.94); color:var(--ink); font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.18); white-space:nowrap; }
+.pin::after { content:""; position:absolute; left:50%; top:100%; transform:translateX(-50%); border:5px solid transparent; border-top-color:rgba(255,255,255,.94); }
+.pin.selected { background:var(--accent); color:#fff; }
+.pin.selected::after { border-top-color:var(--accent); }
+.pin .dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#57b96a; margin-right:5px; }
+.pin .dot.busy { background:#f0a13c; }
+.room-row { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+.room-btn { flex:1; min-width:120px; padding:10px; border:1px solid var(--accent-soft); border-radius:12px; background:#fff; cursor:pointer; font-size:14px; }
+.room-btn.selected { background:var(--accent); color:#fff; font-weight:700; border-color:var(--accent); }
+.status-card { margin-top:12px; background:#fff; border:1px solid var(--accent-soft); border-radius:14px; padding:14px; }
+.status-card h3 { margin:0 0 4px; font-size:15px; }
+.status-card .sub { font-size:12px; color:#9a7b5f; margin-bottom:10px; }
+.status-item { display:flex; gap:10px; padding:9px 0; border-top:1px dashed var(--accent-soft); font-size:14px; }
+.status-item .ic { flex:none; }
+.status-item small { display:block; color:#9a7b5f; margin-top:2px; word-break:break-word; }
+.panel, .tab.active { background:var(--card); }
+.tab { background:var(--accent-soft); }
+.target-option.selected { border-color:var(--accent); background:var(--accent-soft); }
+.composer-row button { background:var(--accent); color:#fff; }
+.agent-feed { background:#f7e8d8; }
+body.theme-pink .agent-feed { background:#f9e3ec; }
+.chat-row.mine .chat-bubble { background:#ffe9a8; }

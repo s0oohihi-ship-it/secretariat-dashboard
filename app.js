@@ -105,6 +105,8 @@ function showApp() {
   renderDirectHistory();
   pollReplies();
   setInterval(pollReplies, 25000);
+  refreshOffice();
+  setInterval(refreshOffice, 28000);
 }
 
 // ---------------------------------------------------------------- 지시 탭
@@ -283,6 +285,72 @@ async function onAgentClear() {
   renderAgentFeed([]);
 }
 
+// ---------------------------------------------------------------- 오피스 맵
+
+let selectedRoom = "muse";
+let officeItems = [];
+
+const ROOM_INFO = {
+  muse: { title: "인절미", sub: "조사 · 정리 · 초안 담당" },
+  pickle1: { title: "지안", sub: "피클AI 첫 번째 계정" },
+  pickle2: { title: "이안", sub: "피클AI 두 번째 계정" },
+  all: { title: "회의실", sub: "셋이 함께 보는 자리" },
+};
+
+function renderOfficeStatus() {
+  const info = ROOM_INFO[selectedRoom] || ROOM_INFO.muse;
+  $("status-title").textContent = info.title;
+  $("status-sub").textContent = info.sub;
+  document.querySelectorAll("[data-room]").forEach((el) =>
+    el.classList.toggle("selected", el.dataset.room === selectedRoom));
+  for (const target of ["muse", "pickle1", "pickle2"]) {
+    const busy = officeItems.some(
+      (item) => item.target === target && item.status === "pending");
+    document.querySelectorAll('[data-dot="' + target + '"]').forEach((dot) =>
+      dot.classList.toggle("busy", busy));
+  }
+  const mine = selectedRoom === "all"
+    ? officeItems
+    : officeItems.filter((item) => item.target === selectedRoom);
+  const pending = mine.filter((item) => item.status === "pending").length;
+  const done = mine.filter((item) => item.status === "done");
+  const last = done.length ? done[done.length - 1] : null;
+  let html = '<div class="status-item"><span class="ic">📋</span><div>' +
+    (pending ? "답변 대기 " + pending + "건" : "대기 중인 지시 없음") +
+    "<small>완료 " + done.length + "건</small></div></div>";
+  if (last) {
+    html += '<div class="status-item"><span class="ic">💬</span><div>최근 답변' +
+      "<small>" + escapeHtml((last.reply || "").slice(0, 120)) + "</small></div></div>";
+  }
+  $("status-items").innerHTML = html;
+}
+
+async function refreshOffice() {
+  if (!sessionToken()) return;
+  try {
+    const data = await relayFetch("/api/agent-chat/feed");
+    officeItems = data.items || [];
+    renderOfficeStatus();
+  } catch (error) {
+    // 다음 자동 갱신에서 다시 시도합니다.
+  }
+}
+
+function selectRoom(room) {
+  selectedRoom = room;
+  selectedAgentTarget = room;
+  document.querySelectorAll(".agent-target-option").forEach((other) =>
+    other.classList.toggle("selected", other.dataset.agentTarget === room));
+  if (room !== "all") {
+    selectedTarget = room;
+    document.querySelectorAll("#panel-direct .target-option").forEach((other) =>
+      other.classList.toggle("selected", other.dataset.target === room));
+  }
+  renderOfficeStatus();
+  switchTab(true);
+  $("agent-input").focus();
+}
+
 // ---------------------------------------------------------------- 탭 전환
 
 function switchTab(agent) {
@@ -318,8 +386,23 @@ document.querySelectorAll(".agent-target-option").forEach((button) => {
 $("direct-send").addEventListener("click", onDirectSend);
 $("agent-send").addEventListener("click", onAgentSend);
 $("agent-clear").addEventListener("click", onAgentClear);
+document.querySelectorAll("[data-room]").forEach((el) => {
+  el.addEventListener("click", () => selectRoom(el.dataset.room));
+});
+$("theme-wood").addEventListener("click", () => {
+  document.body.classList.remove("theme-pink");
+  $("theme-wood").classList.add("selected");
+  $("theme-pink").classList.remove("selected");
+});
+$("theme-pink").addEventListener("click", () => {
+  document.body.classList.add("theme-pink");
+  $("theme-pink").classList.add("selected");
+  $("theme-wood").classList.remove("selected");
+});
 $("tab-direct").addEventListener("click", () => switchTab(false));
 $("tab-agent").addEventListener("click", () => switchTab(true));
+
+if (window.OFFICE_IMAGE) $("office-img").src = window.OFFICE_IMAGE;
 
 if (sessionToken()) {
   showApp();

@@ -10,7 +10,11 @@
 </head>
 <body>
   <header class="app-header">
-    <h1>비서실</h1>
+    <h1>쏘쏘 비서실</h1>
+    <div class="theme-toggle" role="group" aria-label="테마">
+      <button type="button" id="theme-wood" class="selected">우드</button>
+      <button type="button" id="theme-pink">핑크</button>
+    </div>
     <span id="login-state" class="login-state">로그인 필요</span>
   </header>
 
@@ -21,6 +25,33 @@
   </section>
 
   <main id="app-panel" hidden>
+    <section class="office">
+      <div class="office-card">
+        <div class="office-head">
+          <h2>오피스 맵</h2>
+          <span>자리나 방을 눌러 보세요</span>
+        </div>
+        <div class="office-map">
+          <img id="office-img" alt="인절미, 지안, 이안이 일하는 비서실 오피스">
+          <button type="button" class="pin" data-room="muse" style="left:12%;top:52%"><span class="dot" data-dot="muse"></span>인절미</button>
+          <button type="button" class="pin" data-room="pickle1" style="left:35%;top:42%"><span class="dot" data-dot="pickle1"></span>지안</button>
+          <button type="button" class="pin" data-room="pickle2" style="left:50%;top:68%"><span class="dot" data-dot="pickle2"></span>이안</button>
+          <button type="button" class="pin" data-room="all" style="left:63%;top:30%">회의실</button>
+          <button type="button" class="pin" data-room="all" style="left:88%;top:52%">라운지</button>
+        </div>
+        <div class="room-row">
+          <button type="button" class="room-btn" data-room="muse">인절미 자리</button>
+          <button type="button" class="room-btn" data-room="pickle1">지안 자리</button>
+          <button type="button" class="room-btn" data-room="pickle2">이안 자리</button>
+          <button type="button" class="room-btn" data-room="all">회의실 · 모두</button>
+        </div>
+        <div class="status-card">
+          <h3 id="status-title">인절미</h3>
+          <div class="sub" id="status-sub">자리에서 일하는 중</div>
+          <div id="status-items"></div>
+        </div>
+      </div>
+    </section>
     <nav class="tabs" role="tablist">
       <button id="tab-direct" class="tab active" role="tab">지시 보내기</button>
       <button id="tab-agent" class="tab" role="tab">에이전트 채팅방</button>
@@ -82,6 +113,7 @@
     </section>
   </main>
 
+  <script src="office-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
