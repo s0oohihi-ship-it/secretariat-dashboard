@@ -13,7 +13,7 @@ const CLEARED_KEY = "secretariat.agentClearedThrough";
 
 const TARGETS = {
   muse: { name: "인절미", avatarClass: "avatar-muse", initial: "인" },
-  pickle: { name: "피클AI", avatarClass: "avatar-pickle", initial: "피" },
+  pickle: { name: "지안", avatarClass: "avatar-pickle", initial: "지" },
   pickle1: { name: "지안", avatarClass: "avatar-pickle", initial: "지" },
   pickle2: { name: "이안", avatarClass: "avatar-pickle", initial: "이" },
 };
@@ -103,6 +103,7 @@ function showApp() {
   $("app-panel").hidden = false;
   $("login-state").textContent = "로그인됨";
   renderDirectHistory();
+  switchTab(true);
   pollReplies();
   setInterval(pollReplies, 25000);
   refreshOffice();
@@ -224,8 +225,11 @@ function renderAgentFeed(items) {
       html += '<div class="date-divider">' + escapeHtml(dateLabel) + "</div>";
       lastDate = dateLabel;
     }
+    const fromDashboard = !item.source || item.source === "dashboard";
     html += chatRowHtml({
-      mine: true, target: item.target, text: item.message,
+      mine: fromDashboard,
+      target: fromDashboard ? item.target : item.source,
+      text: item.message,
       at: item.created_at, status: item.status,
     });
     if (item.status === "done" && item.reply) {
