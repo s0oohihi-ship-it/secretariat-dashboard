@@ -14,7 +14,7 @@ const CLEARED_KEY = "secretariat.agentClearedThrough";
 const TARGETS = {
   muse: { name: "인절미", avatarClass: "avatar-muse", initial: "인" },
   pickle: { name: "지안", avatarClass: "avatar-pickle", initial: "지" },
-  pickle1: { name: "지안", avatarClass: "avatar-pickle", initial: "지" },
+  pickle: { name: "지안", avatarClass: "avatar-pickle", initial: "지" },
   pickle2: { name: "이안", avatarClass: "avatar-pickle", initial: "이" },
 };
 
@@ -262,7 +262,7 @@ async function onAgentSend() {
   $("agent-send").disabled = true;
   try {
     const targets = selectedAgentTarget === "all"
-      ? ["muse", "pickle1", "pickle2"]
+      ? ["muse", "pickle", "pickle2"]
       : [selectedAgentTarget];
     for (const target of targets) {
       await sendMessage(message, target);
@@ -296,7 +296,7 @@ let officeItems = [];
 
 const ROOM_INFO = {
   muse: { title: "인절미", sub: "조사 · 정리 · 초안 담당" },
-  pickle1: { title: "지안", sub: "피클AI 첫 번째 계정" },
+  pickle: { title: "지안", sub: "피클AI 첫 번째 계정" },
   pickle2: { title: "이안", sub: "피클AI 두 번째 계정" },
   all: { title: "회의실", sub: "셋이 함께 보는 자리" },
 };
@@ -307,7 +307,7 @@ function renderOfficeStatus() {
   $("status-sub").textContent = info.sub;
   document.querySelectorAll("[data-room]").forEach((el) =>
     el.classList.toggle("selected", el.dataset.room === selectedRoom));
-  for (const target of ["muse", "pickle1", "pickle2"]) {
+  for (const target of ["muse", "pickle", "pickle2"]) {
     const busy = officeItems.some(
       (item) => item.target === target && item.status === "pending");
     document.querySelectorAll('[data-dot="' + target + '"]').forEach((dot) =>
