@@ -252,3 +252,8 @@ body.theme-green .agent-feed { background:#dcefd8; }
 .folder strong { display:block; font-size:16px; }
 .folder small { margin-top:3px; }
 .folder:hover { background:transparent; border:none; }
+.gauge { display:block; width:min(320px,90%); margin:6px auto 0; }
+.gauge-caption { text-align:center; color:#9a7b5f; font-size:13px; margin-top:4px; }
+.board-tabs { display:flex; background:#f3ece2; border-radius:16px; padding:5px; margin-bottom:14px; }
+.board-tab { flex:1; border:none; background:transparent; padding:11px 0; border-radius:12px; font-size:15px; font-weight:600; color:#8a7a68; cursor:pointer; }
+.board-tab.selected { background:#fff; color:var(--ink); box-shadow:0 1px 4px rgba(0,0,0,.08); }

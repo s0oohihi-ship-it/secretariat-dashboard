@@ -396,7 +396,24 @@ document.querySelectorAll("[data-folder]").forEach((el) => {
     currentBoard = el.dataset.folder;
     const board = (window.BOARDS || {})[currentBoard] || { items: [] };
     $("board-title").textContent = board.title || currentBoard;
-    $("board-sections").innerHTML =
+    const gaugeHtml = board.gauge
+      ? '<div class="board-card"><div class="board-card-head"><strong>성장 균형도 (100점)</strong>' +
+        '<span class="board-badge">양호 · 보완 필요</span></div>' +
+        '<svg class="gauge" viewBox="0 0 200 110">' +
+        '<path d="M 15 100 A 85 85 0 0 1 185 100" fill="none" stroke="#f0e9dd" stroke-width="16" stroke-linecap="round"/>' +
+        '<path d="M 15 100 A 85 85 0 0 1 185 100" fill="none" stroke="#0d7a6f" stroke-width="16" stroke-linecap="round" stroke-dasharray="' +
+        (Math.PI * 85 * board.gauge.score / 100).toFixed(1) + " " + (Math.PI * 85).toFixed(1) + '"/>' +
+        '<text x="100" y="92" text-anchor="middle" font-size="34" font-weight="700" fill="#2e4a2f">' +
+        board.gauge.score + "</text></svg>" +
+        '<div class="gauge-caption">' + escapeHtml(board.gauge.caption) + "</div></div>"
+      : "";
+    const tabsHtml = board.tabs
+      ? '<div class="board-tabs">' + board.tabs.map((tab, i) =>
+          '<button type="button" class="board-tab' + (i === 0 ? " selected" : "") +
+          '" data-board-tab="' + escapeHtml(tab) + '">' + escapeHtml(tab) + "</button>"
+        ).join("") + "</div>"
+      : "";
+    $("board-sections").innerHTML = tabsHtml + gaugeHtml +
       (board.label ? '<div class="board-label">' + escapeHtml(board.label) + "</div>" : "") +
       (board.sections || []).map((section) =>
         '<div class="board-card"><div class="board-card-head"><strong>' +
@@ -473,5 +490,17 @@ $("folder-search").addEventListener("input", (event) => {
   const query = event.target.value.trim();
   document.querySelectorAll("[data-folder]").forEach((el) => {
     el.style.display = !query || el.textContent.includes(query) ? "" : "none";
+  });
+});
+
+document.addEventListener("click", (event) => {
+  const tab = event.target.closest("[data-board-tab]");
+  if (!tab) return;
+  document.querySelectorAll("[data-board-tab]").forEach((el) =>
+    el.classList.toggle("selected", el === tab));
+  document.querySelectorAll("[data-tab-card]").forEach((card) => {
+    card.style.display =
+      !card.dataset.tabCard || card.dataset.tabCard === tab.dataset.boardTab
+        ? "" : "none";
   });
 });
