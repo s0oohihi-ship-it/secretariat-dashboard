@@ -225,3 +225,7 @@ body.theme-green .agent-feed { background:#dcefd8; }
 .folder { text-align:left; padding:14px; border:1px solid var(--accent-soft); border-radius:14px; background:#fff; cursor:pointer; font-size:15px; font-weight:600; color:var(--ink); }
 .folder small { display:block; margin-top:5px; font-size:12px; font-weight:400; color:#9a7b5f; }
 .folder:hover { border-color:var(--accent); background:var(--accent-soft); }
+.board-detail { margin-top:16px; border:1px solid var(--accent-soft); border-radius:14px; padding:14px; background:#fff; }
+.board-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.board-items { list-style:none; margin:0 0 12px; padding:0; display:grid; gap:8px; font-size:14px; }
+.board-items .done { color:#9a7b5f; text-decoration:line-through; }

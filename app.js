@@ -390,13 +390,26 @@ document.querySelectorAll(".agent-target-option").forEach((button) => {
 $("direct-send").addEventListener("click", onDirectSend);
 $("agent-send").addEventListener("click", onAgentSend);
 $("agent-clear").addEventListener("click", onAgentClear);
+let currentBoard = null;
 document.querySelectorAll("[data-folder]").forEach((el) => {
   el.addEventListener("click", () => {
-    switchTab(true);
-    const input = $("agent-input");
-    input.value = "[" + el.dataset.folder + "] ";
-    input.focus();
+    currentBoard = el.dataset.folder;
+    const board = (window.BOARDS || {})[currentBoard] || { items: [] };
+    $("board-title").textContent = currentBoard;
+    $("board-items").innerHTML = board.items.map((item) =>
+      '<li class="' + (item.done ? "done" : "") + '">' +
+      (item.done ? "✅ " : "⬜ ") + escapeHtml(item.text) + "</li>"
+    ).join("") || "<li>아직 내용이 없습니다.</li>";
+    $("board-detail").hidden = false;
+    $("board-detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
+});
+$("board-close").addEventListener("click", () => { $("board-detail").hidden = true; });
+$("board-ask").addEventListener("click", () => {
+  switchTab(true);
+  const input = $("agent-input");
+  input.value = "[" + currentBoard + "] ";
+  input.focus();
 });
 document.querySelectorAll("[data-room]").forEach((el) => {
   el.addEventListener("click", () => selectRoom(el.dataset.room));
