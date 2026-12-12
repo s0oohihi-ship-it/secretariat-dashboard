@@ -19,7 +19,7 @@ const TARGETS = {
 };
 
 let selectedTarget = "muse";
-let selectedAgentTarget = "muse";
+let selectedAgentTarget = "all";
 let agentTimer = null;
 
 const $ = (id) => document.getElementById(id);
@@ -287,7 +287,7 @@ async function onAgentClear() {
 
 // ---------------------------------------------------------------- 오피스 맵
 
-let selectedRoom = "muse";
+let selectedRoom = "all";
 let officeItems = [];
 
 const ROOM_INFO = {
