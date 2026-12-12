@@ -395,11 +395,26 @@ document.querySelectorAll("[data-folder]").forEach((el) => {
   el.addEventListener("click", () => {
     currentBoard = el.dataset.folder;
     const board = (window.BOARDS || {})[currentBoard] || { items: [] };
-    $("board-title").textContent = currentBoard;
+    $("board-title").textContent = board.title || currentBoard;
+    $("board-sections").innerHTML =
+      (board.label ? '<div class="board-label">' + escapeHtml(board.label) + "</div>" : "") +
+      (board.sections || []).map((section) =>
+        '<div class="board-card"><div class="board-card-head"><strong>' +
+        escapeHtml(section.title) + "</strong>" +
+        (section.badge ? '<span class="board-badge">' + escapeHtml(section.badge) + "</span>" : "") +
+        "</div>" +
+        section.rows.map((row) =>
+          '<div class="board-row">' +
+          (row.tag ? '<span class="board-tag">' + escapeHtml(row.tag) + "</span>" : "") +
+          "<div>" + escapeHtml(row.text) +
+          (row.sub ? '<div class="board-sub">' + escapeHtml(row.sub) + "</div>" : "") +
+          "</div></div>"
+        ).join("") + "</div>"
+      ).join("");
     $("board-items").innerHTML = board.items.map((item) =>
       '<li class="' + (item.done ? "done" : "") + '">' +
       (item.done ? "✅ " : "⬜ ") + escapeHtml(item.text) + "</li>"
-    ).join("") || "<li>아직 내용이 없습니다.</li>";
+    ).join("");
     const done = board.items.filter((i) => i.done).length;
     $("board-progress").textContent = done + " / " + board.items.length + " 완료";
     document.querySelectorAll(".office, .tabs, .panel").forEach((el) => { el.hidden = true; });

@@ -229,3 +229,12 @@ body.theme-green .agent-feed { background:#dcefd8; }
 .board-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
 .board-items { list-style:none; margin:0 0 12px; padding:0; display:grid; gap:8px; font-size:14px; }
 .board-items .done { color:#9a7b5f; text-decoration:line-through; }
+.board-label { display:inline-block; padding:4px 12px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-size:13px; font-weight:600; margin-bottom:12px; }
+.board-card { background:#fff; border:1px solid #eee5da; border-radius:16px; padding:16px; margin-bottom:14px; }
+.board-card-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:16px; }
+.board-badge { padding:3px 10px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-size:12px; font-weight:600; }
+.board-row { display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-top:1px solid #f3ece2; font-size:14px; }
+.board-row:first-of-type { border-top:none; }
+.board-tag { flex:none; padding:2px 9px; border-radius:999px; background:#e8f0ee; color:#3d7a72; font-size:12px; font-weight:600; }
+.board-sub { color:#9a7b5f; font-size:13px; margin-top:3px; }
+.board-items li { background:#eef2ec; border-radius:12px; padding:12px 14px; }
