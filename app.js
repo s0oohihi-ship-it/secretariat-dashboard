@@ -19,6 +19,7 @@ const TARGETS = {
 };
 
 let selectedTarget = "muse";
+let selectedAgentTarget = "muse";
 let agentTimer = null;
 
 const $ = (id) => document.getElementById(id);
@@ -254,7 +255,12 @@ async function onAgentSend() {
   if (!message) return;
   $("agent-send").disabled = true;
   try {
-    await sendMessage(message, "muse");
+    const targets = selectedAgentTarget === "all"
+      ? ["muse", "pickle1", "pickle2"]
+      : [selectedAgentTarget];
+    for (const target of targets) {
+      await sendMessage(message, target);
+    }
     input.value = "";
     await refreshAgentFeed();
   } catch (error) {
@@ -295,10 +301,17 @@ function switchTab(agent) {
 
 // ---------------------------------------------------------------- 초기화
 
-document.querySelectorAll(".target-option").forEach((button) => {
+document.querySelectorAll("#panel-direct .target-option").forEach((button) => {
   button.addEventListener("click", () => {
     selectedTarget = button.dataset.target;
-    document.querySelectorAll(".target-option").forEach((other) =>
+    document.querySelectorAll("#panel-direct .target-option").forEach((other) =>
+      other.classList.toggle("selected", other === button));
+  });
+});
+document.querySelectorAll(".agent-target-option").forEach((button) => {
+  button.addEventListener("click", () => {
+    selectedAgentTarget = button.dataset.agentTarget;
+    document.querySelectorAll(".agent-target-option").forEach((other) =>
       other.classList.toggle("selected", other === button));
   });
 });
